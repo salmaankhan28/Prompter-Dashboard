@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Page - Modern Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="bg-dark border-right" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white">Dashboard</div>
+            <div class="list-group list-group-flush">
+                <a href="index.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-tachometer-alt fa-fw me-3"></i><span class="sidebar-text">Dashboard</span>
+                </a>
+                <a href="add-reminder.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-plus fa-fw me-3"></i><span class="sidebar-text">Add New Reminder</span>
+                </a>
+                <a href="in-charge-person.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user fa-fw me-3"></i><span class="sidebar-text">In-charge Person</span>
+                </a>
+                <a href="department-manager.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user-tie fa-fw me-3"></i><span class="sidebar-text">Department Manager</span>
+                </a>
+                <a href="division-head.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user-shield fa-fw me-3"></i><span class="sidebar-text">Division Head</span>
+                </a>
+                <a href="md-page.html" class="list-group-item list-group-item-action active">
+                    <i class="fas fa-crown fa-fw me-3"></i><span class="sidebar-text">MD Page</span>
+                </a>
+            </div>
+        </div>
+        <!-- /#sidebar-wrapper -->
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light border-bottom">
+                <div class="container-fluid">
+                    <button class="btn btn-primary" id="menu-toggle"><i class="fas fa-bars"></i></button>
+
+                    <!-- Search bar for larger screens -->
+                    <div class="d-none d-lg-block mx-auto">
+                        <form class="d-flex">
+                            <input class="form-control me-2" type="search" placeholder="Search for tasks..." aria-label="Search">
+                        </form>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto d-flex flex-row align-items-center">
+                        <!-- Search icon for smaller screens -->
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link" data-bs-toggle="collapse" href="#searchCollapse" role="button" aria-expanded="false" aria-controls="searchCollapse">
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                           <div class="form-check form-switch me-3">
+                                <input class="form-check-input" type="checkbox" id="theme-toggle">
+                                <label class="form-check-label" for="theme-toggle"><i class="fas fa-moon"></i></label>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-bell"></i>
+                                <span class="badge rounded-pill bg-danger">3</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <a class="dropdown-item" href="#">Reminder: Task A due tomorrow</a>
+                                <a class="dropdown-item" href="#">New comment on Task B</a>
+                                <a class="dropdown-item" href="#">Task C completed</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#">View all notifications</a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="#" id="navbarDropdownUser" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="https://i.pravatar.cc/40?img=3" class="rounded-circle" alt="User Avatar" style="width: 32px; height: 32px;">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownUser">
+                                <a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i>Profile</a>
+                                <a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="collapse" id="searchCollapse">
+                <div class="p-3" style="background-color: var(--secondary-bg-color);">
+                    <form class="d-flex">
+                        <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search">
+                        <button class="btn btn-outline-primary" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="container-fluid px-4 py-4">
+                <h1 class="mt-4">MD Dashboard</h1>
+                <p class="lead">Global Overview</p>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-globe-americas me-1"></i>
+                        All Tasks
+                    </div>
+                    <div class="card-body">
+                        <!-- Filtering Options -->
+                        <div class="row mb-3 g-3">
+                            <div class="col-md-3">
+                                <select class="form-select">
+                                    <option selected>Filter by Division</option>
+                                    <option>Division A</option>
+                                    <option>Division B</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select">
+                                    <option selected>Filter by Department</option>
+                                    <option>HR</option>
+                                    <option>IT</option>
+                                    <option>Finance</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" placeholder="Filter by Title...">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select">
+                                    <option selected>Filter by Status</option>
+                                    <option>Completed</option>
+                                    <option>Min. deadline not exceeded</option>
+                                    <option>Min. deadline exceeded</option>
+                                    <option>Max. deadline exceeded</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Task Table -->
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Division</th>
+                                        <th>Department</th>
+                                        <th>In-charge</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Task A</td>
+                                        <td>Division A</td>
+                                        <td>IT</td>
+                                        <td>Person A</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Task B</td>
+                                        <td>Division A</td>
+                                        <td>HR</td>
+                                        <td>Person B</td>
+                                        <td><span class="badge bg-custom-yellow">Min. deadline not exceeded</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Task C</td>
+                                        <td>Division B</td>
+                                        <td>Finance</td>
+                                        <td>Person C</td>
+                                        <td><span class="badge bg-warning">Min. deadline exceeded</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /#page-content-wrapper -->
+    </div>
+    <!-- /#wrapper -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Reminder - Modern Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="bg-dark border-right" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white">Dashboard</div>
+            <div class="list-group list-group-flush">
+                <a href="index.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-tachometer-alt fa-fw me-3"></i><span class="sidebar-text">Dashboard</span>
+                </a>
+                <a href="add-reminder.html" class="list-group-item list-group-item-action active">
+                    <i class="fas fa-plus fa-fw me-3"></i><span class="sidebar-text">Add New Reminder</span>
+                </a>
+                <a href="in-charge-person.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user fa-fw me-3"></i><span class="sidebar-text">In-charge Person</span>
+                </a>
+                <a href="department-manager.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user-tie fa-fw me-3"></i><span class="sidebar-text">Department Manager</span>
+                </a>
+                <a href="division-head.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user-shield fa-fw me-3"></i><span class="sidebar-text">Division Head</span>
+                </a>
+                <a href="md-page.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-crown fa-fw me-3"></i><span class="sidebar-text">MD Page</span>
+                </a>
+            </div>
+        </div>
+        <!-- /#sidebar-wrapper -->
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light border-bottom">
+                <div class="container-fluid">
+                    <button class="btn btn-primary" id="menu-toggle"><i class="fas fa-bars"></i></button>
+
+                    <!-- Search bar for larger screens -->
+                    <div class="d-none d-lg-block mx-auto">
+                        <form class="d-flex">
+                            <input class="form-control me-2" type="search" placeholder="Search for tasks..." aria-label="Search">
+                        </form>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto d-flex flex-row align-items-center">
+                        <!-- Search icon for smaller screens -->
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link" data-bs-toggle="collapse" href="#searchCollapse" role="button" aria-expanded="false" aria-controls="searchCollapse">
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                           <div class="form-check form-switch me-3">
+                                <input class="form-check-input" type="checkbox" id="theme-toggle">
+                                <label class="form-check-label" for="theme-toggle"><i class="fas fa-moon"></i></label>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-bell"></i>
+                                <span class="badge rounded-pill bg-danger">3</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <a class="dropdown-item" href="#">Reminder: Task A due tomorrow</a>
+                                <a class="dropdown-item" href="#">New comment on Task B</a>
+                                <a class="dropdown-item" href="#">Task C completed</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#">View all notifications</a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="#" id="navbarDropdownUser" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="https://i.pravatar.cc/40?img=3" class="rounded-circle" alt="User Avatar" style="width: 32px; height: 32px;">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownUser">
+                                <a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i>Profile</a>
+                                <a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="collapse" id="searchCollapse">
+                <div class="p-3" style="background-color: var(--secondary-bg-color);">
+                    <form class="d-flex">
+                        <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search">
+                        <button class="btn btn-outline-primary" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="container-fluid px-4 py-4">
+                <h1 class="mt-4">Add New Reminder</h1>
+
+                <div class="card">
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="staffName" class="form-label">Staff Name</label>
+                                    <input type="text" class="form-control" id="staffName" value="Current User" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="reminderType" class="form-label">Reminder Type</label>
+                                    <select class="form-select" id="reminderType">
+                                        <option selected>Choose...</option>
+                                        <option value="1">Single time</option>
+                                        <option value="2">Recurrence</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="actualDeadline" class="form-label">Actual Deadline</label>
+                                    <input type="date" class="form-control" id="actualDeadline">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="minDeadline" class="form-label">Minimum Deadline</label>
+                                    <input type="date" class="form-control" id="minDeadline">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="maxDeadline" class="form-label">Maximum Deadline</label>
+                                    <input type="date" class="form-control" id="maxDeadline">
+                                </div>
+                            </div>
+                             <div class="mb-3">
+                                <label for="refDoc" class="form-label">Reference Document</label>
+                                <input class="form-control" type="file" id="refDoc">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="inChargePerson" class="form-label">In-charge Person</label>
+                                    <select class="form-select" id="inChargePerson">
+                                        <option selected>Choose...</option>
+                                        <option value="1">Person A</option>
+                                        <option value="2">Person B</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="accountablePerson" class="form-label">Accountable Person</label>
+                                    <select class="form-select" id="accountablePerson">
+                                        <option selected>Choose...</option>
+                                        <option value="1">Person C</option>
+                                        <option value="2">Person D</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category</label>
+                                <select class="form-select" id="category">
+                                    <option selected>Choose...</option>
+                                    <option value="1">Govt. Requirement</option>
+                                    <option value="2">Eversafe Requirement</option>
+                                    <option value="3">Self Reminder</option>
+                                </select>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="frequency" class="form-label">Frequency of Reminder</label>
+                                    <select class="form-select" id="frequency">
+                                        <option selected>Choose...</option>
+                                        <option>1 day</option>
+                                        <option>2 days</option>
+                                        <option>3 days</option>
+                                        <option>1 week</option>
+                                        <option>2 weeks</option>
+                                        <option>1 month</option>
+                                        <option>3 months</option>
+                                        <option>6 months</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="mandatoryPeriod" class="form-label">Mandatory Period</label>
+                                    <select class="form-select" id="mandatoryPeriod">
+                                        <option selected>Choose...</option>
+                                        <option>1 month</option>
+                                        <option>3 months</option>
+                                        <option>6 months</option>
+                                        <option>1 year</option>
+                                        <option>Custom</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="department" class="form-label">Department</label>
+                                    <select class="form-select" id="department">
+                                        <option selected>Choose...</option>
+                                        <option>HR</option>
+                                        <option>IT</option>
+                                        <option>Finance</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="division" class="form-label">Division</label>
+                                    <select class="form-select" id="division">
+                                        <option selected>Choose...</option>
+                                        <option>Division A</option>
+                                        <option>Division B</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Title</label>
+                                <input type="text" class="form-control" id="title" placeholder="Enter reminder title">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Reminder</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /#page-content-wrapper -->
+    </div>
+    <!-- /#wrapper -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
