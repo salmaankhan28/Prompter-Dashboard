@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA Prompter Dashboard - Department Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <i class="bi bi-calendar-check"></i>
+                <span class="brand-text">EA Prompter</span>
+            </div>
+            <button class="btn btn-link sidebar-toggle d-lg-none" id="sidebarToggle">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="add-reminder.html">
+                        <i class="bi bi-plus-circle"></i>
+                        <span>Add New Reminder</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="incharge.html">
+                        <i class="bi bi-person-check"></i>
+                        <span>In-charge Person</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="department-manager.html">
+                        <i class="bi bi-people"></i>
+                        <span>Department Manager</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="division-head.html">
+                        <i class="bi bi-diagram-3"></i>
+                        <span>Division Head</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="md-page.html">
+                        <i class="bi bi-person-badge"></i>
+                        <span>MD Page</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button class="btn btn-link sidebar-toggle d-lg-none" id="mobileSidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="search-container">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control" placeholder="Search tasks, reminders...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <!-- Theme Toggle -->
+                <button class="btn btn-link theme-toggle" id="themeToggle">
+                    <i class="bi bi-sun-fill"></i>
+                </button>
+
+                <!-- Notifications -->
+                <div class="dropdown">
+                    <button class="btn btn-link position-relative" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            3
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end notification-dropdown">
+                        <li><h6 class="dropdown-header">Notifications</h6></li>
+                        <li><a class="dropdown-item" href="#">
+                            <div class="notification-item">
+                                <div class="notification-icon bg-warning">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Minimum Deadline Reached</div>
+                                    <div class="notification-text">Course expiry of ACS Tamil</div>
+                                    <div class="notification-time">2 hours ago</div>
+                                </div>
+                            </div>
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <div class="notification-item">
+                                <div class="notification-icon bg-danger">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Maximum Deadline Exceeded</div>
+                                    <div class="notification-text">Add SRFAC LOGO task</div>
+                                    <div class="notification-time">1 day ago</div>
+                                </div>
+                            </div>
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-center" href="#">View all notifications</a></li>
+                    </ul>
+                </div>
+
+                <!-- User Profile -->
+                <div class="dropdown">
+                    <button class="btn btn-link user-profile" type="button" data-bs-toggle="dropdown">
+                        <img src="/placeholder.svg?height=32&width=32" alt="User" class="user-avatar">
+                        <span class="user-name">Admin User</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Profile</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="page-content">
+            <!-- Adding Department Manager page with restricted view -->
+            <div id="department-manager-page" class="page active">
+                <div class="page-header">
+                    <h1 class="page-title">Department Manager Dashboard</h1>
+                    <p class="page-subtitle">Oversee department tasks and monitor team performance</p>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row g-3 align-items-end">
+                                    <div class="col-md-2">
+                                        <label for="deptFilter" class="form-label">Department</label>
+                                        <select class="form-select" id="deptFilter">
+                                            <option value="CSS" selected>CSS</option>
+                                            <option value="HR">HR</option>
+                                            <option value="Finance">Finance</option>
+                                            <option value="IT">IT</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="deptCategoryFilter" class="form-label">Category</label>
+                                        <select class="form-select" id="deptCategoryFilter">
+                                            <option value="">All Categories</option>
+                                            <option value="govt">Govt. Requirement</option>
+                                            <option value="eversafe">Eversafe Requirement</option>
+                                            <option value="self">Self Reminder</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="deptTitleFilter" class="form-label">Title</label>
+                                        <input type="text" class="form-control" id="deptTitleFilter" placeholder="Search by title">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="deptInchargeFilter" class="form-label">In-charge Person</label>
+                                        <select class="form-select" id="deptInchargeFilter">
+                                            <option value="">All Staff</option>
+                                            <option value="Charu">Charu</option>
+                                            <option value="Vani">Vani</option>
+                                            <option value="Aparna">Aparna</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="deptStatusFilter" class="form-label">Status</label>
+                                        <select class="form-select" id="deptStatusFilter">
+                                            <option value="">All Status</option>
+                                            <option value="completed">Completed</option>
+                                            <option value="pending">Pending</option>
+                                            <option value="min-exceeded">Min. Exceeded</option>
+                                            <option value="max-exceeded">Max. Exceeded</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-primary w-100" id="applyDeptFilters">
+                                            <i class="bi bi-funnel"></i> Apply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Statistics -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card completed">
+                            <div class="stats-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="stats-content">
+                                <div class="stats-number" id="deptCompletedCount">20</div>
+                                <div class="stats-label">Closed Tasks</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card normal">
+                            <div class="stats-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div class="stats-content">
+                                <div class="stats-number" id="deptNormalCount">10</div>
+                                <div class="stats-label">Min. Deadline Not Exceeded</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card warning">
+                            <div class="stats-icon">
+                                <i class="bi bi-exclamation-triangle"></i>
+                            </div>
+                            <div class="stats-content">
+                                <div class="stats-number" id="deptWarningCount">10</div>
+                                <div class="stats-label">Min. Deadline Exceeded</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card danger">
+                            <div class="stats-icon">
+                                <i class="bi bi-exclamation-circle"></i>
+                            </div>
+                            <div class="stats-content">
+                                <div class="stats-number" id="deptDangerCount">20</div>
+                                <div class="stats-label">Max. Deadline Exceeded</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Tasks Table -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">Department Tasks (CSS Department)</h5>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-success" id="exportDeptTasks">
+                                        <i class="bi bi-download"></i> Export
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" id="refreshDeptTasks">
+                                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="deptTasksTable">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <th>Division</th>
+                                                <th>Dept</th>
+                                                <th>Accountable Person</th>
+                                                <th>Category Type</th>
+                                                <th>Title</th>
+                                                <th>Min Deadline</th>
+                                                <th>Max Deadline</th>
+                                                <th>Actual Deadline</th>
+                                                <th>Reference Document</th>
+                                                <th>Frequency</th>
+                                                <th>Status</th>
+                                                <th>Progress</th>
+                                                <th>Days Left</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="deptTasksBody">
+                                            <!-- Same sample data but filtered for department -->
+                                            <tr class="task-row status-normal" data-status="pending" data-category="govt" data-title="Course expiry of Acs tamil">
+                                                <td>1</td>
+                                                <td>CSS</td>
+                                                <td>A</td>
+                                                <td>Vani</td>
+                                                <td><span class="badge bg-primary">Govt. Requirement</span></td>
+                                                <td>Course expiry of Acs tamil</td>
+                                                <td>30.06.2026</td>
+                                                <td>30.09.2026</td>
+                                                <td>03.10.2026</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-secondary">
+                                                        <i class="bi bi-eye"></i> View
+                                                    </button>
+                                                </td>
+                                                <td>15 days</td>
+                                                <td><span class="status-badge normal">Pending</span></td>
+                                                <td>
+                                                    <div class="progress" style="height: 6px;">
+                                                        <div class="progress-bar bg-warning" style="width: 30%"></div>
+                                                    </div>
+                                                    <small>30%</small>
+                                                </td>
+                                                <td><span class="days-left positive">37 days left</span></td>
+                                                <td>
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary view-task">
+                                                            <i class="bi bi-eye"></i> View
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-warning edit-task">
+                                                            <i class="bi bi-pencil"></i> Edit
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr class="task-row status-completed" data-status="completed" data-category="govt" data-title="Conduct SFAC course batches for renewal">
+                                                <td>2</td>
+                                                <td>CSS</td>
+                                                <td>A</td>
+                                                <td>Charu</td>
+                                                <td><span class="badge bg-primary">Govt. Requirement</span></td>
+                                                <td>Conduct SFAC course batches for renewal</td>
+                                                <td>30.09.2025</td>
+                                                <td>30.12.2025</td>
+                                                <td>02.01.2026</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-secondary">
+                                                        <i class="bi bi-eye"></i> View
+                                                    </button>
+                                                </td>
+                                                <td>15 days</td>
+                                                <td><span class="status-badge completed">Completed</span></td>
+                                                <td>
+                                                    <div class="progress" style="height: 6px;">
+                                                        <div class="progress-bar bg-success" style="width: 100%"></div>
+                                                    </div>
+                                                    <small>100%</small>
+                                                </td>
+                                                <td><span class="days-left positive">129 days left</span></td>
+                                                <td>
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary view-task">
+                                                            <i class="bi bi-eye"></i> View
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr class="task-row status-warning" data-status="min-exceeded" data-category="govt" data-title="Confirm the audit class of HTDP">
+                                                <td>3</td>
+                                                <td>CSS</td>
+                                                <td>A</td>
+                                                <td>Aparna</td>
+                                                <td><span class="badge bg-primary">Govt. Requirement</span></td>
+                                                <td>Confirm the audit class of HTDP</td>
+                                                <td>15.08.2025</td>
+                                                <td>15.09.2025</td>
+                                                <td>25.09.2025</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-secondary">
+                                                        <i class="bi bi-eye"></i> View
+                                                    </button>
+                                                </td>
+                                                <td>7 days</td>
+                                                <td><span class="status-badge warning">Min. Exceeded</span></td>
+                                                <td>
+                                                    <div class="progress" style="height: 6px;">
+                                                        <div class="progress-bar bg-warning" style="width: 25%"></div>
+                                                    </div>
+                                                    <small>25%</small>
+                                                </td>
+                                                <td><span class="days-left positive">22 days left</span></td>
+                                                <td>
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary view-task">
+                                                            <i class="bi bi-eye"></i> View
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-warning edit-task">
+                                                            <i class="bi bi-pencil"></i> Edit
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

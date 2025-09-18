@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA Prompter Dashboard - Add Reminder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <i class="bi bi-calendar-check"></i>
+                <span class="brand-text">EA Prompter</span>
+            </div>
+            <button class="btn btn-link sidebar-toggle d-lg-none" id="sidebarToggle">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="add-reminder.html">
+                        <i class="bi bi-plus-circle"></i>
+                        <span>Add New Reminder</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="incharge.html">
+                        <i class="bi bi-person-check"></i>
+                        <span>In-charge Person</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="department-manager.html">
+                        <i class="bi bi-people"></i>
+                        <span>Department Manager</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="division-head.html">
+                        <i class="bi bi-diagram-3"></i>
+                        <span>Division Head</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="md-page.html">
+                        <i class="bi bi-person-badge"></i>
+                        <span>MD Page</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button class="btn btn-link sidebar-toggle d-lg-none" id="mobileSidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="search-container">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control" placeholder="Search tasks, reminders...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <!-- Theme Toggle -->
+                <button class="btn btn-link theme-toggle" id="themeToggle">
+                    <i class="bi bi-sun-fill"></i>
+                </button>
+
+                <!-- Notifications -->
+                <div class="dropdown">
+                    <button class="btn btn-link position-relative" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            3
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end notification-dropdown">
+                        <li><h6 class="dropdown-header">Notifications</h6></li>
+                        <li><a class="dropdown-item" href="#">
+                            <div class="notification-item">
+                                <div class="notification-icon bg-warning">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Minimum Deadline Reached</div>
+                                    <div class="notification-text">Course expiry of ACS Tamil</div>
+                                    <div class="notification-time">2 hours ago</div>
+                                </div>
+                            </div>
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <div class="notification-item">
+                                <div class="notification-icon bg-danger">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Maximum Deadline Exceeded</div>
+                                    <div class="notification-text">Add SRFAC LOGO task</div>
+                                    <div class="notification-time">1 day ago</div>
+                                </div>
+                            </div>
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-center" href="#">View all notifications</a></li>
+                    </ul>
+                </div>
+
+                <!-- User Profile -->
+                <div class="dropdown">
+                    <button class="btn btn-link user-profile" type="button" data-bs-toggle="dropdown">
+                        <img src="/placeholder.svg?height=32&width=32" alt="User" class="user-avatar">
+                        <span class="user-name">Admin User</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Profile</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="page-content">
+            <!-- Add New Reminder Page -->
+            <div id="add-reminder-page" class="page active">
+                <div class="page-header">
+                    <h1 class="page-title">Add New Reminder</h1>
+                    <p class="page-subtitle">Create a new task reminder with automatic deadline calculations</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Reminder Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="addReminderForm">
+                                    <div class="row g-3">
+                                        <!-- Staff Name -->
+                                        <div class="col-md-6">
+                                            <label for="staffName" class="form-label">Staff Name</label>
+                                            <input type="text" class="form-control" id="staffName" value="Auto" readonly>
+                                        </div>
+
+                                        <!-- Reminder Type -->
+                                        <div class="col-md-6">
+                                            <label for="reminderType" class="form-label">Choose Reminder Type</label>
+                                            <select class="form-select" id="reminderType" required>
+                                                <option value="">Select Type</option>
+                                                <option value="single">Single Time</option>
+                                                <option value="recurrence">Recurrence</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Title -->
+                                        <div class="col-12">
+                                            <label for="title" class="form-label">Enter Title</label>
+                                            <input type="text" class="form-control" id="title" placeholder="Enter task title" required>
+                                        </div>
+
+                                        <!-- Department and Division -->
+                                        <div class="col-md-6">
+                                            <label for="department" class="form-label">Choose Department</label>
+                                            <select class="form-select" id="department" required>
+                                                <option value="">Select Department</option>
+                                                <option value="CSS">CSS</option>
+                                                <option value="HR">HR</option>
+                                                <option value="Finance">Finance</option>
+                                                <option value="IT">IT</option>
+                                                <option value="Operations">Operations</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="division" class="form-label">Choose Division</label>
+                                            <select class="form-select" id="division" required>
+                                                <option value="">Select Division</option>
+                                                <option value="A">A</option>
+                                                <option value="B">B</option>
+                                                <option value="C">C</option>
+                                                <option value="D">D</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- In-charge and Accountable Person -->
+                                        <div class="col-md-6">
+                                            <label for="inchargePerson" class="form-label">In-charge Person</label>
+                                            <select class="form-select" id="inchargePerson" required>
+                                                <option value="">Select Person</option>
+                                                <option value="Charu">Charu</option>
+                                                <option value="Vani">Vani</option>
+                                                <option value="Aparna">Aparna</option>
+                                                <option value="Rajesh">Rajesh</option>
+                                                <option value="Priya">Priya</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="accountablePerson" class="form-label">Accountable Person</label>
+                                            <select class="form-select" id="accountablePerson" required>
+                                                <option value="">Select Person</option>
+                                                <option value="Charu">Charu</option>
+                                                <option value="Vani">Vani</option>
+                                                <option value="Aparna">Aparna</option>
+                                                <option value="Rajesh">Rajesh</option>
+                                                <option value="Priya">Priya</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Category -->
+                                        <div class="col-md-6">
+                                            <label for="category" class="form-label">Choose Category</label>
+                                            <select class="form-select" id="category" required>
+                                                <option value="">Select Category</option>
+                                                <option value="govt">Govt. Requirement</option>
+                                                <option value="eversafe">Eversafe Requirement</option>
+                                                <option value="self">Self Reminder</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Frequency of Reminder -->
+                                        <div class="col-md-6">
+                                            <label for="frequency" class="form-label">Frequency of Reminder</label>
+                                            <select class="form-select" id="frequency" required>
+                                                <option value="">Select Frequency</option>
+                                                <option value="1">1 day</option>
+                                                <option value="2">2 days</option>
+                                                <option value="3">3 days</option>
+                                                <option value="4">4 days</option>
+                                                <option value="5">5 days</option>
+                                                <option value="7">7 days</option>
+                                                <option value="10">10 days</option>
+                                                <option value="15">15 days</option>
+                                                <option value="30">30 days</option>
+                                                <option value="60">2 months</option>
+                                                <option value="90">3 months</option>
+                                                <option value="120">4 months</option>
+                                                <option value="150">5 months</option>
+                                                <option value="180">6 months</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Actual Deadline -->
+                                        <div class="col-md-4">
+                                            <label for="actualDeadline" class="form-label">Actual Deadline</label>
+                                            <input type="date" class="form-control" id="actualDeadline" required>
+                                        </div>
+
+                                        <!-- Mandatory Period -->
+                                        <div class="col-md-4">
+                                            <label for="mandatoryPeriod" class="form-label">Mandatory Period (Before)</label>
+                                            <select class="form-select" id="mandatoryPeriod" required>
+                                                <option value="">Select Period</option>
+                                                <option value="1">1 day</option>
+                                                <option value="2">2 days</option>
+                                                <option value="3">3 days</option>
+                                                <option value="4">4 days</option>
+                                                <option value="5">5 days</option>
+                                                <option value="7">7 days</option>
+                                                <option value="10">10 days</option>
+                                                <option value="15">15 days</option>
+                                                <option value="30">30 days</option>
+                                                <option value="60">2 months</option>
+                                                <option value="90">3 months</option>
+                                                <option value="120">4 months</option>
+                                                <option value="150">5 months</option>
+                                                <option value="180">6 months</option>
+                                                <option value="custom">Custom Duration</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Custom Duration (hidden by default) -->
+                                        <div class="col-md-4" id="customDurationContainer" style="display: none;">
+                                            <label for="customDuration" class="form-label">Custom Duration (days)</label>
+                                            <input type="number" class="form-control" id="customDuration" min="1" placeholder="Enter days">
+                                        </div>
+
+                                        <!-- Calculated Deadlines (Auto-filled) -->
+                                        <div class="col-md-6">
+                                            <label for="minimumDeadline" class="form-label">Minimum Deadline</label>
+                                            <input type="date" class="form-control" id="minimumDeadline" readonly>
+                                            <small class="text-muted">Auto-calculated based on formula</small>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="maximumDeadline" class="form-label">Maximum Deadline</label>
+                                            <input type="date" class="form-control" id="maximumDeadline" readonly>
+                                            <small class="text-muted">Auto-calculated based on formula</small>
+                                        </div>
+
+                                        <!-- Reference Document Upload -->
+                                        <div class="col-12">
+                                            <label for="referenceDocument" class="form-label">Reference Document</label>
+                                            <div class="input-group">
+                                                <input type="file" class="form-control" id="referenceDocument" accept=".pdf,.doc,.docx,.jpg,.png">
+                                                <button class="btn btn-outline-secondary" type="button" id="uploadBtn">
+                                                    <i class="bi bi-upload"></i> Upload
+                                                </button>
+                                            </div>
+                                            <small class="text-muted">Supported formats: PDF, DOC, DOCX, JPG, PNG</small>
+                                        </div>
+
+                                        <!-- Submit Button -->
+                                        <div class="col-12">
+                                            <div class="d-flex gap-2">
+                                                <button type="submit" class="btn btn-primary">
+                                                    <i class="bi bi-check-circle"></i> Submit Reminder
+                                                </button>
+                                                <button type="reset" class="btn btn-outline-secondary">
+                                                    <i class="bi bi-arrow-clockwise"></i> Reset Form
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formula Information Panel -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Deadline Calculation Formula</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="formula-info">
+                                    <h6 class="text-primary">Current Formula:</h6>
+                                    <div class="formula-box">
+                                        <p><strong>Minimum Deadline:</strong><br>
+                                        AD - MP (full duration before actual deadline)</p>
+                                        <p><strong>Maximum Deadline:</strong><br>
+                                        AD - (MP ÷ 2) (half of mandatory period before actual deadline)</p>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <small class="text-muted">
+                                            <strong>Where:</strong><br>
+                                            AD = Actual Deadline<br>
+                                            MP = Mandatory Period
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Example Scenarios -->
+                                <div class="mt-4">
+                                    <h6 class="text-success">Example Scenarios:</h6>
+                                    <div class="scenario-examples">
+                                        <div class="scenario-item">
+                                            <strong>Scenario 1:</strong><br>
+                                            <small>AD: 31-Dec-2025, MP: 3 months</small><br>
+                                            <small class="text-primary">Min: 22-Sep-2025, Max: 31-Oct-2025</small>
+                                        </div>
+                                        <div class="scenario-item mt-2">
+                                            <strong>Scenario 2:</strong><br>
+                                            <small>AD: 31-Dec-2025, MP: 1 month</small><br>
+                                            <small class="text-primary">Min: 22-Nov-2025, Max: 23-Dec-2025</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes Card -->
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Important Notes</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled notes-list">
+                                    <li><i class="bi bi-info-circle text-info"></i> Choose reminder type: Single time or Recurrence</li>
+                                    <li><i class="bi bi-person text-primary"></i> In-charge Person: Receives reminders and closes tasks</li>
+                                    <li><i class="bi bi-person-check text-success"></i> Accountable Person: Takes action if deadline exceeded</li>
+                                    <li><i class="bi bi-clock text-warning"></i> Frequency reminders sent at regular intervals until actual deadline</li>
+                                    <li><i class="bi bi-calendar text-danger"></i> Deadlines auto-calculated based on mandatory period</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
